@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按图表类型预览金融图表动效，复制 ECharts 接入代码或下载 GIF。">
+  <meta name="color-scheme" content="light dark">
+  <title>图表动效 · HUX动效库</title>
+  <link rel="icon" href="data:,">
+  <script>
+    const linkedTheme = location.hash.match(/^#(?:chart|ui|component|icon)-[a-z-]+(?:\/[0-2])?\/(light|dark)$/)?.[1];
+    try {
+      document.documentElement.dataset.theme = linkedTheme ?? (localStorage.getItem('chart-motion-theme') === 'dark' ? 'dark' : 'light');
+    } catch {
+      if (linkedTheme) document.documentElement.dataset.theme = linkedTheme;
+    }
+  </script>
+  <link rel="stylesheet" href="./styles.css?v=8.0">
+  <link rel="stylesheet" href="./icon-gallery.css?v=2">
+  <script defer src="./vendor/echarts.min.js"></script>
+  <script defer src="./vendor/gifenc.js?v=2"></script>
+  <script defer src="./charts.js?v=4.0"></script>
+  <script defer src="./sample-scenes.js?v=1.1"></script>
+  <script defer src="./catalog.js?v=7.0"></script>
+  <script defer src="./treemap-motion.js?v=1.2"></script>
+  <script defer src="./entrance.js?v=4.3"></script>
+  <script defer src="./gif-export.js?v=4.5"></script>
+  <script defer src="./library-search.js"></script>
+  <script defer src="./app.js?v=6.6"></script>
+  <script defer src="./motion-catalog.js?v=7.5"></script>
+  <script defer src="./ui-control-catalog.js?v=4.9"></script>
+  <script defer src="./motion-demo-styles.js?v=5.5"></script>
+  <script defer src="./motion-demos.js?v=6.7"></script>
+  <script defer src="./fab-fusion.js?v=4"></script>
+  <script defer src="./ui-control-demos.js?v=7.2"></script>
+  <script defer src="./interaction-gif.js?v=5.73"></script>
+  <script defer src="./phone-preview.js?v=1.2"></script>
+  <script defer src="./icon-gallery.js?v=6"></script>
+  <script defer src="./gallery-tabs.js?v=9.9"></script>
+  <script defer src="./mcp-connect.js?v=public-1"></script>
+</head>
+<body class="gallery-page">
+  <div id="top" class="page-masthead">
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="hux-easing-fill" x1="0" y1="0" x2="1" y2="1"><stop class="brand-gradient-start"/><stop class="brand-gradient-end" offset="1"/></linearGradient></defs>
+        <rect x="1" y="1" width="98" height="98" rx="23" fill="url(#hux-easing-fill)"/>
+        <path class="brand-easing-curve" d="M20 77C46 77 45 24 80 24"/>
+        <circle class="brand-easing-point" cx="20" cy="77" r="6.5"/>
+        <circle class="brand-easing-point" cx="80" cy="24" r="6.5"/>
+      </svg>HUX动效库</a>
+      <nav class="library-tabs" role="tablist" aria-label="动效库类型">
+        <button id="tab-component" role="tab" aria-selected="false" aria-controls="motion-workspace" data-library="component" tabindex="-1">组件动效</button>
+        <button id="tab-chart" role="tab" aria-selected="true" aria-controls="chart-workspace" data-library="chart">图表动效</button>
+        <button id="tab-icon" role="tab" aria-selected="false" aria-controls="icon-workspace" data-library="icon" tabindex="-1">图标动效</button>
+      </nav>
+      <div class="header-actions"><button class="button secondary mcp-trigger" id="mcp-open" type="button" aria-haspopup="dialog" aria-controls="mcp-dialog">MCP 接入</button>
+      <div class="theme-switch" role="group" aria-label="页面主题">
+        <button type="button" data-theme-choice="light" aria-pressed="true"><span class="theme-symbol" aria-hidden="true">☼</span> 浅色</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false"><span class="theme-symbol" aria-hidden="true">☾</span> 深色</button>
+      </div></div>
+    </div>
+  </header>
+    <section class="shell intro intro-tools" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">图表动效</h1>
+        <p id="library-description">按图形选择证券业务样例，预览出场动效、复制代码或下载 GIF。</p>
+      </div>
+      <div class="skill-actions" aria-label="Codex Skill">
+        <a class="button primary" id="skill-install" href="./downloads/install.html?library=chart">图表动效 Skill</a>
+      </div>
+    </section>
+  </div>
+  <main class="shell gallery-main">
+    <div id="chart-workspace" class="workspace" role="tabpanel" aria-labelledby="tab-chart">
+      <aside class="rail library-rail">
+        <div class="rail-label"><h2>图表分类</h2><span id="sample-count"></span></div>
+        <div id="chart-search" class="library-search" role="search" aria-label="图表搜索" hidden>
+          <div class="library-search-field">
+            <span class="library-search-icon" aria-hidden="true"></span>
+            <input type="search" placeholder="搜索图表" aria-label="搜索图表" aria-controls="samples" autocomplete="off">
+            <button type="button" aria-label="清空图表搜索" hidden>×</button>
+          </div>
+          <p class="library-search-status" role="status"></p>
+        </div>
+        <nav id="samples" class="sample-list" aria-label="图表分类"></nav>
+      </aside>
+      <article class="specimen" aria-labelledby="stage-title">
+        <div class="specimen-head">
+          <div><h2 id="stage-title"></h2><p id="stage-description" hidden></p></div>
+          <div class="actions" aria-label="操作当前图表">
+            <button class="button secondary" id="update-treemap" type="button">更新模拟数据</button>
+            <button class="button secondary" id="replay" type="button"><span class="replay-icon" aria-hidden="true"></span><span>重播</span></button>
+            <button class="button secondary" id="download-gif" type="button"><span class="download-icon" aria-hidden="true"></span><span>下载 GIF</span></button>
+          </div>
+        </div>
+
+        <div class="preview-grid">
+          <section class="stage" aria-label="动效预览">
+            <div class="stage-head"><h3 id="stage-example"></h3><span class="motion-status">单次播放</span></div>
+            <div id="metrics" class="metrics" aria-live="polite"></div>
+            <div id="main-chart" class="main-chart" role="img"></div>
+            <div class="stage-bottom"><div id="legend" class="legend"></div><span class="data-note">模拟数据</span></div>
+          </section>
+          <aside class="guide" aria-label="动效参数与数据字段">
+            <h3>动效参数</h3>
+            <div class="timings">
+              <div><span>出场时长</span><strong id="entry-duration"></strong></div>
+            </div>
+            <p class="motion-note" id="motion-note"></p>
+            <div class="fields">
+              <h3>数据字段</h3>
+              <dl id="guide-fields"></dl>
+            </div>
+          </aside>
+        </div>
+
+        <section class="integration" aria-labelledby="integration-title">
+          <div class="integration-head">
+            <div>
+              <h3 id="integration-title">接入代码</h3>
+              <p id="guide-note" class="integration-guide"></p>
+            </div>
+            <button class="button primary" type="button" id="copy-code" aria-controls="code-preview"><span class="copy-icon" aria-hidden="true"></span><span>复制代码</span></button>
+          </div>
+          <div class="editor">
+            <div class="editor-top">
+              <div class="code-types" role="group" aria-label="代码类型">
+                <button type="button" data-code-type="motion" aria-pressed="true">仅动效</button>
+                <button type="button" data-code-type="snippet" aria-pressed="false">图表示例</button>
+                <button type="button" data-code-type="html" aria-pressed="false">完整 HTML</button>
+              </div>
+              <span id="code-note"></span>
+            </div>
+            <pre id="code-preview" tabindex="0" aria-label="接入代码预览"><code></code></pre>
+          </div>
+        </section>
+      </article>
+    </div>
+    <div id="motion-workspace" class="workspace" role="tabpanel" aria-labelledby="tab-component" hidden>
+      <aside class="rail library-rail">
+        <div class="rail-label"><h2 id="motion-category-title">控件分类</h2><span id="motion-count"></span></div>
+        <div id="component-search" class="library-search" role="search" aria-label="组件搜索" hidden>
+          <div class="library-search-field">
+            <span class="library-search-icon" aria-hidden="true"></span>
+            <input type="search" placeholder="搜索组件" aria-label="搜索组件" aria-controls="motion-samples" autocomplete="off">
+            <button type="button" aria-label="清空组件搜索" hidden>×</button>
+          </div>
+          <p class="library-search-status" role="status"></p>
+        </div>
+        <nav id="motion-samples" class="sample-list" aria-label="动效样例分类"></nav>
+      </aside>
+      <article class="specimen" aria-labelledby="motion-title">
+        <div class="specimen-head">
+          <div><h2 id="motion-title"></h2><p id="motion-category" hidden></p></div>
+          <div class="actions">
+            <button class="button secondary" id="motion-style-control" type="button" hidden>切换样式</button>
+            <button class="button secondary" id="motion-replay" type="button"><span class="replay-icon" aria-hidden="true"></span><span>重播</span></button>
+            <button class="button secondary" id="motion-gif" type="button"><span class="download-icon" aria-hidden="true"></span><span>下载 GIF</span></button>
+          </div>
+        </div>
+        <div class="preview-grid">
+          <section class="stage interaction-stage" aria-label="交互动效预览">
+            <div class="stage-head"><h3 id="motion-original"></h3><span class="motion-status" id="motion-style-note">可直接操作</span></div>
+            <div class="phone-fit" id="phone-fit"><div class="phone-device" id="phone-device"><span class="phone-side-key phone-volume" aria-hidden="true"></span><span class="phone-side-key phone-power" aria-hidden="true"></span><div class="phone-screen"><iframe id="motion-preview" title="交互动效预览" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe><div class="phone-statusbar" aria-hidden="true"><span class="phone-clock">9:41</span><svg class="phone-status-icons" viewBox="0 0 70 16" fill="currentColor"><rect x="0" y="9" width="3" height="5" rx=".7"/><rect x="5" y="6" width="3" height="8" rx=".7"/><rect x="10" y="3" width="3" height="11" rx=".7"/><rect x="15" y="0" width="3" height="14" rx=".7"/><path d="M24 5a12 12 0 0 1 17 0l-2 2a9 9 0 0 0-13 0Zm3 4a8 8 0 0 1 11 0l-2 2a5 5 0 0 0-7 0Zm3 4a3.5 3.5 0 0 1 5 0l-2.5 2.5Z"/><rect x="47" y="2" width="20" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/><rect x="49" y="4" width="16" height="8" rx="1.5"/><path d="M69 6v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".5"/></svg></div><span class="phone-camera" aria-hidden="true"></span><span class="phone-home" aria-hidden="true"></span></div></div></div>
+          </section>
+          <aside class="guide" aria-label="交互动效说明">
+            <h3>动效参数</h3>
+            <div class="timings"><div><span>基础过渡</span><strong id="motion-duration"></strong></div></div>
+            <p class="motion-note" id="motion-behavior"></p>
+            <div class="fields"><h3>触发方式</h3><p class="motion-note" id="motion-trigger"></p></div>
+            <div class="fields" id="control-fields-section" hidden><h3>接入参数</h3><dl id="control-fields"></dl></div>
+          </aside>
+        </div>
+        <section class="integration" aria-labelledby="motion-integration-title">
+          <div class="integration-content" id="motion-integration-content"><div class="integration-head">
+            <div><h3 id="motion-integration-title">接入代码</h3><p class="integration-guide" id="motion-guide">已有控件可复制动效片段。控件示例含样式与交互。</p></div>
+            <button class="button primary" id="motion-copy" type="button"><span class="copy-icon" aria-hidden="true"></span><span>复制代码</span></button>
+          </div>
+          <div class="editor">
+            <div class="editor-top"><div class="code-types" id="control-code-types" role="group" aria-label="控件代码类型"><button type="button" data-control-code="motion" aria-pressed="true">仅动效</button><button type="button" data-control-code="snippet" aria-pressed="false">控件示例</button><button type="button" data-control-code="html" aria-pressed="false">完整 HTML</button></div><span id="motion-code-note">原生 JavaScript · 无外部依赖</span><button class="button secondary" id="motion-download" type="button">下载 HTML</button></div>
+            <pre id="motion-code" tabindex="0" aria-label="交互动效接入代码"><code></code></pre>
+          </div>
+          </div>
+        </section>
+      </article>
+    </div>
+    <div id="icon-workspace" class="workspace icon-workspace" role="tabpanel" aria-labelledby="tab-icon" hidden>
+      <aside class="rail library-rail icon-rail">
+        <div class="rail-label"><h2>图标分类</h2><span id="icon-count"></span></div>
+        <div id="icon-search" class="library-search" role="search" aria-label="图标搜索" hidden>
+          <div class="library-search-field">
+            <span class="library-search-icon" aria-hidden="true"></span>
+            <input type="search" placeholder="搜索图标" aria-label="搜索图标" aria-controls="icon-sections" autocomplete="off">
+            <button type="button" aria-label="清空图标搜索" hidden>×</button>
+          </div>
+          <p class="library-search-status" role="status"></p>
+        </div>
+        <nav id="icon-navigation" aria-label="图标分类导航"></nav>
+      </aside>
+      <div id="icon-results" class="specimen icon-results" role="region" aria-label="全部图标" tabindex="0">
+        <div id="icon-sections"></div>
+        <p class="icon-source"><a href="https://useanimations.com/#icons" target="_blank" rel="noopener">图标来源</a> · <a href="./icons/LICENSE.txt" target="_blank" rel="noopener">开源许可</a></p>
+      </div>
+    </div>
+  </main>
+  <dialog id="icon-dialog" aria-labelledby="icon-dialog-title">
+    <div class="icon-dialog-heading">
+      <div><h2 id="icon-dialog-title"></h2><p id="icon-dialog-meta"></p></div>
+      <form method="dialog"><button class="button secondary" autofocus>关闭</button></form>
+    </div>
+    <button class="icon-dialog-preview" type="button" aria-label="播放图标动效"><span class="icon-art" aria-hidden="true"></span></button>
+    <div class="icon-dialog-actions">
+      <a id="icon-json" class="button secondary" download>下载动效文件</a>
+      <button id="icon-copy" class="button primary" type="button">复制接入代码</button>
+    </div>
+    <pre id="icon-code" tabindex="0" aria-label="接入代码"><code></code></pre>
+    <p id="icon-copy-status" role="status"></p>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <dialog id="mcp-dialog" aria-labelledby="mcp-title">
+    <form method="dialog" class="mcp-heading"><h2 id="mcp-title">MCP 使用方法</h2><button class="button secondary" aria-label="关闭 MCP 使用方法" autofocus>关闭</button></form>
+    <p>在 ChatGPT 或 Codex 对话里查找 HUX 动效，获取预览链接和接入代码。</p>
+    <h3>安装并连接</h3>
+    <ol>
+      <li>所有者可在「插件 → 个人 → 我创建的」打开「HUX动效库」。收到工作区邀请的用户可从共享的插件卡片安装。</li>
+      <li>点「连接」完成授权，然后在对话里使用 <strong>@HUX动效库</strong> 提问。</li>
+    </ol>
+    <p>网页预览和 Skill 下载无需登录。MCP 由原站提供，使用前请取得插件访问权限并完成连接。</p>
+    <h3>试一句</h3>
+    <div class="code-types mcp-examples" role="group" aria-label="问询示例类型">
+      <button type="button" data-mcp-example="component" aria-pressed="false">组件</button>
+      <button type="button" data-mcp-example="chart" aria-pressed="true">图表</button>
+      <button type="button" data-mcp-example="icon" aria-pressed="false">图标</button>
+    </div>
+    <p class="mcp-example" id="mcp-example"></p>
+    <button class="button secondary" id="mcp-copy-example" type="button">复制示例</button>
+    <label for="mcp-url">MCP 服务地址</label>
+    <div class="mcp-url-row"><input id="mcp-url" readonly><button class="button secondary" id="mcp-copy" type="button">复制地址</button></div>
+    <p class="mcp-status" id="mcp-status" role="status"></p>
+  </dialog>
+</body>
+</html>
