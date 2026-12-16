@@ -8,9 +8,9 @@
   const status = $("mcp-status");
   const exampleButtons = [...dialog.querySelectorAll("[data-mcp-example]")];
   const examples = {
-    component: "@HUX动效库 找到 SpriteUI 的悬浮按钮，给我深色主题的完整 HTML 和预览链接。",
-    chart: "@HUX动效库 找到矩形树图，给我深色主题的 ECharts 动效代码、数据字段和预览链接。",
-    icon: "@HUX动效库 找到通知铃铛（三），给我动效文件链接和网页接入代码。",
+    component: "用 HUX 动效库查找 SpriteUI 的悬浮按钮，给我深色主题的完整 HTML 和预览链接。",
+    chart: "用 HUX 动效库查找矩形树图，给我深色主题的 ECharts 动效代码、数据字段和预览链接。",
+    icon: "用 HUX 动效库查找通知铃铛（三），给我动效文件链接和网页接入代码。",
   };
 
   function showExample(library) {
@@ -23,7 +23,6 @@
   }
 
   $("mcp-open").addEventListener("click", () => {
-    address.value = "https://finance-chart-motion.yc279585.chatgpt.site/mcp";
     showExample(document.documentElement.dataset.library);
     dialog.showModal();
   });

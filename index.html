@@ -37,7 +37,7 @@
   <script defer src="./phone-preview.js?v=1.2"></script>
   <script defer src="./icon-gallery.js?v=6"></script>
   <script defer src="./gallery-tabs.js?v=9.9"></script>
-  <script defer src="./mcp-connect.js?v=public-1"></script>
+  <script defer src="./mcp-connect.js?v=3"></script>
 </head>
 <body class="gallery-page">
   <div id="top" class="page-masthead">
@@ -221,13 +221,14 @@
   <div class="toast" id="toast" role="status" hidden></div>
   <dialog id="mcp-dialog" aria-labelledby="mcp-title">
     <form method="dialog" class="mcp-heading"><h2 id="mcp-title">MCP 使用方法</h2><button class="button secondary" aria-label="关闭 MCP 使用方法" autofocus>关闭</button></form>
-    <p>在 ChatGPT 或 Codex 对话里查找 HUX 动效，获取预览链接和接入代码。</p>
-    <h3>安装并连接</h3>
+    <p>查询组件、图表和图标动效，获取预览链接和接入代码。HUX MCP 无需登录或令牌。</p>
+    <label for="mcp-url">公开 MCP 地址</label>
+    <div class="mcp-url-row"><input id="mcp-url" type="url" value="https://hux-motion-mcp.chiseled-lyric.workers.dev/mcp" readonly><button class="button secondary" id="mcp-copy" type="button">复制地址</button></div>
+    <h3>连接到客户端</h3>
     <ol>
-      <li>所有者可在「插件 → 个人 → 我创建的」打开「HUX动效库」。收到工作区邀请的用户可从共享的插件卡片安装。</li>
-      <li>点「连接」完成授权，然后在对话里使用 <strong>@HUX动效库</strong> 提问。</li>
+      <li><strong>ChatGPT</strong> 在「插件 → ＋ → 添加自定义 MCP 服务器」填写上方地址，认证选「无需认证」，创建并安装。</li>
+      <li><strong>Codex 或其他客户端</strong> 在 MCP 设置中添加服务器，选择 Streamable HTTP，粘贴上方地址并保存。</li>
     </ol>
-    <p>网页预览和 Skill 下载无需登录。MCP 由原站提供，使用前请取得插件访问权限并完成连接。</p>
     <h3>试一句</h3>
     <div class="code-types mcp-examples" role="group" aria-label="问询示例类型">
       <button type="button" data-mcp-example="component" aria-pressed="false">组件</button>
@@ -236,8 +237,6 @@
     </div>
     <p class="mcp-example" id="mcp-example"></p>
     <button class="button secondary" id="mcp-copy-example" type="button">复制示例</button>
-    <label for="mcp-url">MCP 服务地址</label>
-    <div class="mcp-url-row"><input id="mcp-url" readonly><button class="button secondary" id="mcp-copy" type="button">复制地址</button></div>
     <p class="mcp-status" id="mcp-status" role="status"></p>
   </dialog>
 </body>
