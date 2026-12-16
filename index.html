@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="按图表类型预览金融图表动效，复制 ECharts 接入代码或下载 GIF。">
+  <meta name="description" content="在线预览组件、图表和图标动效，复制接入代码、下载动效资源和 Skill，或通过 MCP 在 AI 工具里查找动效。">
+  <meta property="og:title" content="HUX 动效库 · 组件、图表与图标">
+  <meta property="og:description" content="在线预览动效、复制代码、下载资源，也可以通过 Skill 或 MCP 接入 AI 工具。">
   <meta name="color-scheme" content="light dark">
-  <title>图表动效 · HUX动效库</title>
+  <title>HUX 动效库 · 组件、图表与图标</title>
   <link rel="icon" href="data:,">
   <script>
     const linkedTheme = location.hash.match(/^#(?:chart|ui|component|icon)-[a-z-]+(?:\/[0-2])?\/(light|dark)$/)?.[1];
@@ -15,7 +17,7 @@
       if (linkedTheme) document.documentElement.dataset.theme = linkedTheme;
     }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=8.0">
+  <link rel="stylesheet" href="./styles.css?v=8.1">
   <link rel="stylesheet" href="./icon-gallery.css?v=2">
   <script defer src="./vendor/echarts.min.js"></script>
   <script defer src="./vendor/gifenc.js?v=2"></script>
@@ -221,14 +223,13 @@
   <div class="toast" id="toast" role="status" hidden></div>
   <dialog id="mcp-dialog" aria-labelledby="mcp-title">
     <form method="dialog" class="mcp-heading"><h2 id="mcp-title">MCP 使用方法</h2><button class="button secondary" aria-label="关闭 MCP 使用方法" autofocus>关闭</button></form>
-    <p>查询组件、图表和图标动效，获取预览链接和接入代码。HUX MCP 无需登录或令牌。</p>
-    <label for="mcp-url">公开 MCP 地址</label>
-    <div class="mcp-url-row"><input id="mcp-url" type="url" value="https://hux-motion-mcp.chiseled-lyric.workers.dev/mcp" readonly><button class="button secondary" id="mcp-copy" type="button">复制地址</button></div>
-    <h3>连接到客户端</h3>
-    <ol>
-      <li><strong>ChatGPT</strong> 在「插件 → ＋ → 添加自定义 MCP 服务器」填写上方地址，认证选「无需认证」，创建并安装。</li>
-      <li><strong>Codex 或其他客户端</strong> 在 MCP 设置中添加服务器，选择 Streamable HTTP，粘贴上方地址并保存。</li>
-    </ol>
+    <p>在对话里查找动效、获取预览和代码。以下两种方式任选一种，HUX MCP 无需身份验证。</p>
+    <h3>ChatGPT 插件包</h3>
+    <p>在 ChatGPT 网页版「插件」中选择「上传插件压缩包」，上传 ZIP 并安装。包内已配置服务地址。</p>
+    <a class="button primary mcp-package" href="./downloads/hux-motion-mcp.zip" download>下载 MCP 插件包</a>
+    <h3>Codex 或其他 MCP 客户端</h3>
+    <p>在 MCP 设置中添加服务器，选择 Streamable HTTP，粘贴下方地址并保存。</p>
+    <div class="mcp-url-row"><input id="mcp-url" aria-label="公开 MCP 地址" type="url" value="https://hux-motion-mcp.chiseled-lyric.workers.dev/mcp" readonly><button class="button secondary" id="mcp-copy" type="button">复制地址</button></div>
     <h3>试一句</h3>
     <div class="code-types mcp-examples" role="group" aria-label="问询示例类型">
       <button type="button" data-mcp-example="component" aria-pressed="false">组件</button>

@@ -322,8 +322,8 @@ code { font: inherit; }
 .mcp-heading,.mcp-url-row { display:flex; align-items:center; gap:12px; justify-content:space-between; }
 .mcp-heading { margin:0 0 16px; }
 #mcp-dialog h2 { font-size:1.35rem; } #mcp-dialog h3 { margin:22px 0 8px; font-size:1rem; }
-#mcp-dialog p,#mcp-dialog li { color:var(--muted); font-size:.9375rem; } #mcp-dialog li { margin:8px 0; }
-#mcp-dialog label { display:block; margin:20px 0 7px; font-weight:600; }
+#mcp-dialog p { color:var(--muted); font-size:.9375rem; }
+.mcp-package,.mcp-url-row { margin-top:10px; }
 #mcp-url { min-width:0; flex:1; padding:11px; background:var(--code); color:var(--ink); border:1px solid var(--line); border-radius:8px; font:13px var(--mono); }
 .mcp-example { padding:13px; border:1px solid var(--line); background:var(--selected); border-radius:10px; margin-bottom:10px; }
 .mcp-examples { margin: 8px 0; }
